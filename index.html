@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NodeRoute — La pantalla de vuelos para tus despachos</title>
+<meta name="description" content="NodeRoute unifica el despacho de tu hub gastronómico en una sola pantalla, sin pedirle a tus locatarios que cambien de sistema.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#waitlist">Saltar a la lista de espera</a>
+
+<header class="site-header" data-reveal>
+  <div class="shell header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true"></span>
+      NodeRoute
+    </a>
+
+    <nav class="main-nav" id="main-nav">
+      <a href="#problema">Problema</a>
+      <a href="#solucion">Solución</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#para-quien">Para quién</a>
+      <a class="nav-cta" href="#waitlist">Unirme a la lista</a>
+    </nav>
+
+    <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav">
+      <span></span><span></span><span></span>
+      <span class="sr-only">Abrir menú</span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero shell">
+    <div class="hero-copy" data-reveal>
+      <p class="eyebrow">Para hubs gastronómicos y dark kitchens</p>
+      <h1>La pantalla de vuelos<br>para tus despachos.</h1>
+      <p class="hero-sub">Ordena el caos de entregas de tu hub en una sola pantalla central, sin rogarle a tus locatarios que cambien de sistema.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#waitlist">Unirme a la lista de espera</a>
+        <a class="btn btn-ghost" href="#como-funciona">Ver cómo funciona</a>
+      </div>
+      <p class="hero-note">Piloto gratuito · 3 cupos para hubs early adopter</p>
+    </div>
+
+    <div class="hero-board" data-reveal>
+      <div class="board" id="flip-board" aria-hidden="true">
+        <div class="board-head">
+          <span>LOCAL</span><span>ZONA</span><span>ETA</span><span>ESTADO</span>
+        </div>
+        <div class="board-row" data-row>
+          <span class="cell" data-cell>Pizzería Novo</span>
+          <span class="cell" data-cell>Zona 3</span>
+          <span class="cell" data-cell>12 min</span>
+          <span class="cell" data-cell>ASIGNADO</span>
+        </div>
+        <div class="board-row" data-row>
+          <span class="cell" data-cell>Wok House</span>
+          <span class="cell" data-cell>Zona 1</span>
+          <span class="cell" data-cell>07 min</span>
+          <span class="cell" data-cell>EN RUTA</span>
+        </div>
+        <div class="board-row" data-row>
+          <span class="cell" data-cell>Sushi Ando</span>
+          <span class="cell" data-cell>Zona 3</span>
+          <span class="cell" data-cell>15 min</span>
+          <span class="cell" data-cell>PENDIENTE</span>
+        </div>
+        <div class="board-row" data-row>
+          <span class="cell" data-cell>Burger Lab</span>
+          <span class="cell" data-cell>Zona 2</span>
+          <span class="cell" data-cell>05 min</span>
+          <span class="cell" data-cell>ASIGNADO</span>
+        </div>
+        <div class="board-foot">
+          <span class="dot"></span> lectura en vivo — sin integración de API
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEMA -->
+  <section id="problema" class="section" data-reveal>
+    <div class="shell">
+      <p class="eyebrow">El problema</p>
+      <h2>El caos que ya conoces</h2>
+      <div class="grid-3">
+        <article class="card">
+          <p class="card-label">01</p>
+          <h3>Sistemas que no se hablan</h3>
+          <p>Integrar el POS de cada locatario es financiera y técnicamente imposible. Cada marca trae su propio software y nadie quiere migrar.</p>
+        </article>
+        <article class="card">
+          <p class="card-label">02</p>
+          <h3>Comida que se enfría</h3>
+          <p>El caos en la zona de entrega enfría los platos y espanta a los locatarios. Cada minuto perdido es una mala calificación.</p>
+        </article>
+        <article class="card">
+          <p class="card-label">03</p>
+          <h3>Una tablet por marca</h3>
+          <p>Cuarenta pantallas sonando a la vez y un solo despachador tratando de agrupar rutas a mano, con lápiz y papel.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUCION / COMO FUNCIONA -->
+  <section id="solucion" class="section section-alt" data-reveal>
+    <div class="shell">
+      <p class="eyebrow">La solución</p>
+      <h2>Un interceptor, no una integración.</h2>
+      <p class="section-sub">NodeRoute se conecta a lo que ya tienes instalado. No le pide a tus locatarios que cambien nada.</p>
+
+      <ol class="steps" id="como-funciona">
+        <li class="step">
+          <span class="step-num">01</span>
+          <div>
+            <h3>Intercepta</h3>
+            <p>El micro-servidor IoT se conecta a la impresora o al webhook del POS de cada locatario, sin tocar su software.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-num">02</span>
+          <div>
+            <h3>Extrae</h3>
+            <p>Lee direcciones, zonas y tiempos de preparación en tiempo real, sin pedir una sola API.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-num">03</span>
+          <div>
+            <h3>Proyecta</h3>
+            <p>Todo aparece en una sola pantalla central, como el tablero de salidas de un aeropuerto.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-num">04</span>
+          <div>
+            <h3>Asigna</h3>
+            <p>El despachador agrupa por zona y lote con un solo tap. Sin lápiz, sin papel, sin gritos.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- PARA QUIEN -->
+  <section id="para-quien" class="section" data-reveal>
+    <div class="shell">
+      <p class="eyebrow">Para quién</p>
+      <h2>Pensado para quien opera la infraestructura, no para un restaurante suelto.</h2>
+      <div class="grid-3">
+        <article class="card card-outline">
+          <h3>Operadores de hubs gastronómicos</h3>
+          <p>Coordinan varias marcas bajo un mismo techo y responden por la experiencia de entrega de todas.</p>
+        </article>
+        <article class="card card-outline">
+          <h3>Inmobiliarias de dark kitchens</h3>
+          <p>Arriendan cocinas a múltiples operadores y necesitan un despacho ordenado como parte del servicio.</p>
+        </article>
+        <article class="card card-outline">
+          <h3>Mercados gastronómicos techados</h3>
+          <p>Concentran locatarios independientes con sistemas distintos y una sola zona común de entrega.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARATIVA -->
+  <section class="section section-alt" data-reveal>
+    <div class="shell">
+      <p class="eyebrow">El cambio</p>
+      <h2>La vieja forma, contra NodeRoute</h2>
+
+      <div class="compare" role="table">
+        <div class="compare-row compare-head" role="row">
+          <span role="columnheader">Antes</span>
+          <span role="columnheader">Con NodeRoute</span>
+        </div>
+        <div class="compare-row" role="row">
+          <span role="cell">Una granja de tablets, una por marca</span>
+          <span role="cell">Una sola pantalla central por hub</span>
+        </div>
+        <div class="compare-row" role="row">
+          <span role="cell">Ruteo manual y mental por WhatsApp</span>
+          <span role="cell">Agrupación automática por zona</span>
+        </div>
+        <div class="compare-row" role="row">
+          <span role="cell">Locatarios resistentes a cambiar de sistema</span>
+          <span role="cell">Cero cambios en el software del locatario</span>
+        </div>
+        <div class="compare-row" role="row">
+          <span role="cell">Comida fría, clientes molestos</span>
+          <span role="cell">Despachos agrupados a tiempo</span>
+        </div>
+      </div>
+
+      <blockquote class="pull-quote">
+        “En lugar de lidiar con 40 tablets sonando a la vez o costosas integraciones, conecta NodeRoute en un día sin tocar el software de tus locatarios.”
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- WAITLIST -->
+  <section id="waitlist" class="section waitlist" data-reveal>
+    <div class="shell waitlist-inner">
+      <div class="waitlist-copy">
+        <p class="eyebrow">Primeros pilotos</p>
+        <h2>Estamos armando el piloto para hubs early adopter.</h2>
+        <p>Buscamos 3 operadores de hubs gastronómicos para instalar NodeRoute sin costo durante el piloto. Cupos limitados.</p>
+      </div>
+
+      <form class="waitlist-form" id="waitlist-form" novalidate>
+        <div class="form-row">
+          <label for="wl-name">Nombre</label>
+          <input type="text" id="wl-name" name="name" autocomplete="name" required>
+        </div>
+        <div class="form-row">
+          <label for="wl-hub">Hub / empresa</label>
+          <input type="text" id="wl-hub" name="hub" autocomplete="organization" required>
+        </div>
+        <div class="form-row">
+          <label for="wl-email">Correo</label>
+          <input type="email" id="wl-email" name="email" autocomplete="email" required>
+        </div>
+        <div class="form-row">
+          <label for="wl-role">Rol</label>
+          <select id="wl-role" name="role" required>
+            <option value="" disabled selected>Selecciona una opción</option>
+            <option value="operador">Operador de hub</option>
+            <option value="inmobiliaria">Inmobiliaria / dark kitchen</option>
+            <option value="mercado">Mercado gastronómico</option>
+            <option value="otro">Otro</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="wl-locatarios">Locatarios aproximados</label>
+          <input type="number" id="wl-locatarios" name="locatarios" min="1" inputmode="numeric">
+        </div>
+        <div class="form-row">
+          <label for="wl-phone">Teléfono <span class="optional">(opcional)</span></label>
+          <input type="tel" id="wl-phone" name="phone" autocomplete="tel">
+        </div>
+
+        <button class="btn btn-primary btn-block" type="submit">Unirme a la lista de espera</button>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <div>
+      <p class="brand brand-footer"><span class="brand-mark" aria-hidden="true"></span> NodeRoute</p>
+      <p class="footer-tag">La pantalla de vuelos para despachos de última milla.</p>
+    </div>
+    <p class="footer-copy">© 2026 NodeRoute. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
